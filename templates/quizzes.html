@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Quizzes - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="text-center mb-4">Practice Quizzes</h1>
+    <p class="text-center text-muted mb-5">Test your knowledge with our interactive quizzes</p>
+    
+    <!-- Quiz Categories -->
+    <div class="row mb-5" id="quizCategories">
+        <!-- Categories will be loaded here -->
+    </div>
+    
+    <!-- Quiz Content -->
+    <div id="quizContainer" style="display: none;">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="mb-0" id="quizTitle">Quiz Title</h5>
+                    </div>
+                    <div class="col-auto">
+                        <span id="questionCounter" class="badge bg-light text-dark">1 of 10</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="quizProgress" class="progress mb-4" style="height: 6px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 10%"></div>
+                </div>
+                
+                <div id="questionContainer">
+                    <!-- Question content will be loaded here -->
+                </div>
+                
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-outline-secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-arrow-left me-2"></i>Previous
+                    </button>
+                    <button type="button" class="btn btn-success" id="nextBtn" onclick="nextQuestion()">
+                        Next<i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Modal -->
+    <div class="modal fade" id="resultsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Quiz Results</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="resultContent">
+                        <!-- Results will be displayed here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" onclick="retakeQuiz()">Retake Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quizzes.js') }}"></script>
+{% endblock %}

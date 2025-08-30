@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Create Your Account</h2>
+                    <p class="text-center text-muted mb-4">Join LearnHub and start your programming journey today!</p>
+                    
+                    <div id="signupAlert" class="alert d-none"></div>
+                    
+                    <form id="signupForm">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password *</label>
+                            <input type="password" class="form-control" id="password" required>
+                            <div class="form-text">Password must be at least 6 characters long.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the Terms of Service and Privacy Policy
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100 mb-3">Create Account</button>
+                    </form>
+                    
+                    <div class="text-center">
+                        <p>Already have an account? <a href="{{ url_for('login') }}" class="text-success">Sign in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+    
+    const alertDiv = document.getElementById('signupAlert');
+    
+    // Validation
+    if (!fullName || !email || !password || !confirmPassword) {
+        showAlert('Please fill in all required fields.', 'danger');
+        return;
+    }
+    
+    if (!isValidEmail(email)) {
+        showAlert('Please enter a valid email address.', 'danger');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showAlert('Password must be at least 6 characters long.', 'danger');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        showAlert('Passwords do not match.', 'danger');
+        return;
+    }
+    
+    if (!agreeTerms) {
+        showAlert('Please agree to the Terms of Service and Privacy Policy.', 'danger');
+        return;
+    }
+    
+    // Check if user already exists
+    const existingUsers = JSON.parse(localStorage.getItem('learnhub_users') || '[]');
+    if (existingUsers.find(user => user.email === email)) {
+        showAlert('An account with this email already exists.', 'danger');
+        return;
+    }
+    
+    // Create new user
+    const newUser = {
+        id: Date.now().toString(),
+        fullName,
+        email,
+        password, // In a real app, this would be hashed
+        joinDate: new Date().toISOString(),
+        progress: {
+            completedTutorials: [],
+            quizScores: [],
+            practiceProblems: []
+        }
+    };
+    
+    existingUsers.push(newUser);
+    localStorage.setItem('learnhub_users', JSON.stringify(existingUsers));
+    
+    // Set current user
+    localStorage.setItem('learnhub_currentUser', JSON.stringify(newUser));
+    localStorage.setItem('learnhub_isLoggedIn', 'true');
+    
+    showAlert('Account created successfully! Redirecting...', 'success');
+    
+    setTimeout(() => {
+        window.location.href = "{{ url_for('tutorials') }}";
+    }, 2000);
+});
+
+function showAlert(message, type) {
+    const alertDiv = document.getElementById('signupAlert');
+    alertDiv.className = `alert alert-${type}`;
+    alertDiv.textContent = message;
+    alertDiv.classList.remove('d-none');
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+</script>
+{% endblock %}

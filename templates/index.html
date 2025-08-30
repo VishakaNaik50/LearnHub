@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-dark">Learn Programming <span class="text-success">Step by Step</span></h1>
+                <p class="lead text-muted mb-4">Master HTML, CSS, JavaScript, Data Structures, Algorithms, and Database Management with our interactive tutorials and practice problems.</p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('signup') }}" class="btn btn-success btn-lg">Get Started</a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-success btn-lg">Learn More</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-illustration">
+                    <i class="fas fa-laptop-code text-success" style="font-size: 12rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Topics -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Topics</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card topic-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="topic-icon mb-3">
+                            <i class="fab fa-html5 text-danger" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">HTML5</h5>
+                        <p class="card-text">Learn the structure and semantics of modern web pages with HTML5.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="checkAuthAndRedirect('{{ url_for('tutorials') }}')">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card topic-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="topic-icon mb-3">
+                            <i class="fab fa-css3-alt text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">CSS3</h5>
+                        <p class="card-text">Style your web pages with modern CSS3 techniques and responsive design.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="checkAuthAndRedirect('{{ url_for('tutorials') }}')">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card topic-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="topic-icon mb-3">
+                            <i class="fab fa-js-square text-warning" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">JavaScript</h5>
+                        <p class="card-text">Add interactivity to your web pages with JavaScript programming.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="checkAuthAndRedirect('{{ url_for('tutorials') }}')">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card topic-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="topic-icon mb-3">
+                            <i class="fas fa-project-diagram text-info" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Data Structures</h5>
+                        <p class="card-text">Master fundamental data structures like arrays, linked lists, and trees.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="checkAuthAndRedirect('{{ url_for('tutorials') }}')">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card topic-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="topic-icon mb-3">
+                            <i class="fas fa-cogs text-secondary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Algorithms</h5>
+                        <p class="card-text">Learn sorting, searching, and optimization algorithms.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="checkAuthAndRedirect('{{ url_for('tutorials') }}')">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card topic-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="topic-icon mb-3">
+                            <i class="fas fa-database text-success" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Database</h5>
+                        <p class="card-text">Understand database concepts, SQL, and database management systems.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="checkAuthAndRedirect('{{ url_for('tutorials') }}')">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose LearnHub?</h2>
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-book-open text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Interactive Tutorials</h5>
+                    <p class="text-muted">Learn with hands-on examples and interactive code snippets.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-quiz text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Practice Quizzes</h5>
+                    <p class="text-muted">Test your knowledge with multiple-choice quizzes and get instant feedback.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-box">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-trophy text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Practice Problems</h5>
+                    <p class="text-muted">Solve coding problems from easy to hard difficulty levels.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,500 @@
+{
+  "html": {
+    "title": "HTML Fundamentals Quiz",
+    "description": "Test your knowledge of HTML basics",
+    "icon": "fab fa-html5",
+    "color": "text-danger",
+    "questions": [
+      {
+        "question": "What does HTML stand for?",
+        "options": [
+          "Hyper Text Markup Language",
+          "High Tech Modern Language", 
+          "Home Tool Markup Language",
+          "Hyperlink and Text Markup Language"
+        ],
+        "correct": 0,
+        "explanation": "HTML stands for Hyper Text Markup Language, which is the standard markup language for creating web pages."
+      },
+      {
+        "question": "Which HTML tag is used for the largest heading?",
+        "options": ["<h6>", "<heading>", "<h1>", "<header>"],
+        "correct": 2,
+        "explanation": "The <h1> tag represents the largest heading in HTML, with <h2> through <h6> representing progressively smaller headings."
+      },
+      {
+        "question": "What is the correct HTML tag for inserting a line break?",
+        "options": ["<break>", "<br>", "<lb>", "<newline>"],
+        "correct": 1,
+        "explanation": "The <br> tag inserts a line break. It's a self-closing tag and doesn't require a closing tag."
+      },
+      {
+        "question": "Which attribute is used to provide a unique identifier for an HTML element?",
+        "options": ["class", "name", "id", "key"],
+        "correct": 2,
+        "explanation": "The 'id' attribute provides a unique identifier for an HTML element, which must be unique within the document."
+      },
+      {
+        "question": "What is the correct HTML tag for creating a hyperlink?",
+        "options": ["<link>", "<a>", "<href>", "<url>"],
+        "correct": 1,
+        "explanation": "The <a> (anchor) tag is used to create hyperlinks. The 'href' attribute specifies the URL of the page the link goes to."
+      },
+      {
+        "question": "Which HTML element is used to define important text?",
+        "options": ["<important>", "<b>", "<strong>", "<i>"],
+        "correct": 2,
+        "explanation": "The <strong> element defines text with strong importance, typically displayed in bold by browsers."
+      },
+      {
+        "question": "What is the correct HTML element for inserting an image?",
+        "options": ["<image>", "<img>", "<picture>", "<src>"],
+        "correct": 1,
+        "explanation": "The <img> tag is used to embed images in HTML documents. It requires the 'src' attribute to specify the image source."
+      },
+      {
+        "question": "Which HTML attribute is used to define inline styles?",
+        "options": ["class", "style", "styles", "font"],
+        "correct": 1,
+        "explanation": "The 'style' attribute is used to add inline CSS styles to HTML elements."
+      },
+      {
+        "question": "What does the <head> element contain?",
+        "options": [
+          "The main content of the document",
+          "Navigation links",
+          "Metadata about the document",
+          "The document footer"
+        ],
+        "correct": 2,
+        "explanation": "The <head> element contains metadata about the HTML document, such as the title, character encoding, and links to stylesheets."
+      },
+      {
+        "question": "Which HTML element is used to group related form controls?",
+        "options": ["<group>", "<fieldset>", "<form-group>", "<section>"],
+        "correct": 1,
+        "explanation": "The <fieldset> element is used to group related form controls and labels within a form."
+      }
+    ]
+  },
+  "css": {
+    "title": "CSS Styling Quiz",
+    "description": "Test your CSS knowledge",
+    "icon": "fab fa-css3-alt",
+    "color": "text-primary",
+    "questions": [
+      {
+        "question": "What does CSS stand for?",
+        "options": [
+          "Computer Style Sheets",
+          "Cascading Style Sheets",
+          "Creative Style Sheets",
+          "Colorful Style Sheets"
+        ],
+        "correct": 1,
+        "explanation": "CSS stands for Cascading Style Sheets, which describes how HTML elements should be displayed."
+      },
+      {
+        "question": "Which CSS property is used to change the text color?",
+        "options": ["text-color", "color", "font-color", "text-style"],
+        "correct": 1,
+        "explanation": "The 'color' property is used to set the color of text in CSS."
+      },
+      {
+        "question": "How do you select an element with id 'header' in CSS?",
+        "options": [".header", "#header", "*header", "header"],
+        "correct": 1,
+        "explanation": "The '#' symbol is used to select elements by their ID in CSS. So '#header' selects the element with id='header'."
+      },
+      {
+        "question": "Which CSS property controls the space between elements?",
+        "options": ["padding", "margin", "spacing", "gap"],
+        "correct": 1,
+        "explanation": "The 'margin' property controls the space outside an element's border, creating space between elements."
+      },
+      {
+        "question": "What is the default display value for most HTML elements?",
+        "options": ["inline", "block", "flex", "grid"],
+        "correct": 1,
+        "explanation": "Most HTML elements have a default display value of 'block', which means they take up the full width available."
+      },
+      {
+        "question": "Which CSS property is used to make text bold?",
+        "options": ["text-weight", "font-weight", "font-bold", "text-bold"],
+        "correct": 1,
+        "explanation": "The 'font-weight' property is used to set the weight (boldness) of the font."
+      },
+      {
+        "question": "How do you center a block element horizontally in CSS?",
+        "options": [
+          "text-align: center",
+          "margin: 0 auto",
+          "align: center",
+          "center: true"
+        ],
+        "correct": 1,
+        "explanation": "Setting 'margin: 0 auto' centers a block element horizontally by setting equal left and right margins."
+      },
+      {
+        "question": "Which CSS property is used to create space inside an element?",
+        "options": ["margin", "padding", "spacing", "border"],
+        "correct": 1,
+        "explanation": "The 'padding' property creates space inside an element, between the content and the border."
+      },
+      {
+        "question": "What is the correct CSS syntax to select all <p> elements?",
+        "options": ["p { }", ".p { }", "#p { }", "*p { }"],
+        "correct": 0,
+        "explanation": "To select all elements of a specific type, you simply use the element name. So 'p { }' selects all <p> elements."
+      },
+      {
+        "question": "Which CSS property is used to change the background color?",
+        "options": ["bg-color", "background-color", "bgcolor", "color"],
+        "correct": 1,
+        "explanation": "The 'background-color' property is used to set the background color of an element."
+      }
+    ]
+  },
+  "javascript": {
+    "title": "JavaScript Basics Quiz", 
+    "description": "Test your JavaScript fundamentals",
+    "icon": "fab fa-js-square",
+    "color": "text-warning",
+    "questions": [
+      {
+        "question": "Which method is used to write content to the browser console?",
+        "options": ["console.write()", "console.log()", "console.print()", "console.output()"],
+        "correct": 1,
+        "explanation": "The console.log() method is used to write messages to the browser's developer console for debugging purposes."
+      },
+      {
+        "question": "What is the correct way to declare a JavaScript variable using modern syntax?",
+        "options": ["var myVar;", "let myVar;", "variable myVar;", "declare myVar;"],
+        "correct": 1,
+        "explanation": "In modern JavaScript, 'let' is preferred for declaring variables as it has block scope, unlike 'var' which has function scope."
+      },
+      {
+        "question": "Which operator is used to assign a value to a variable?",
+        "options": ["=", "==", "===", "=>"],
+        "correct": 0,
+        "explanation": "The '=' operator is used for assignment, '==' for loose equality, '===' for strict equality, and '=>' for arrow functions."
+      },
+      {
+        "question": "What will '2' + 3 return in JavaScript?",
+        "options": ["5", "'23'", "undefined", "Error"],
+        "correct": 1,
+        "explanation": "JavaScript performs type coercion. When using '+' with a string and number, it concatenates them as strings, resulting in '23'."
+      },
+      {
+        "question": "Which method is used to add an element to the end of an array?",
+        "options": ["add()", "append()", "push()", "insert()"],
+        "correct": 2,
+        "explanation": "The push() method adds one or more elements to the end of an array and returns the new length of the array."
+      },
+      {
+        "question": "How do you create a function in JavaScript?",
+        "options": [
+          "function myFunction() {}",
+          "create myFunction() {}",
+          "def myFunction() {}",
+          "function = myFunction() {}"
+        ],
+        "correct": 0,
+        "explanation": "Functions in JavaScript are declared using the 'function' keyword followed by the function name and parentheses."
+      },
+      {
+        "question": "Which method is used to remove the last element from an array?",
+        "options": ["delete()", "remove()", "pop()", "shift()"],
+        "correct": 2,
+        "explanation": "The pop() method removes and returns the last element from an array. shift() removes the first element."
+      },
+      {
+        "question": "What is the correct way to write a JavaScript array?",
+        "options": [
+          "var colors = (1:'red', 2:'green', 3:'blue')",
+          "var colors = ['red', 'green', 'blue']",
+          "var colors = 'red', 'green', 'blue'",
+          "var colors = {red, green, blue}"
+        ],
+        "correct": 1,
+        "explanation": "JavaScript arrays are created using square brackets [] with comma-separated values."
+      },
+      {
+        "question": "Which event occurs when the user clicks on an HTML element?",
+        "options": ["onchange", "onclick", "onmouseclick", "onmouseover"],
+        "correct": 1,
+        "explanation": "The 'onclick' event occurs when a user clicks on an HTML element."
+      },
+      {
+        "question": "How do you write 'Hello World' in an alert box?",
+        "options": [
+          "alertBox('Hello World');",
+          "msg('Hello World');",
+          "alert('Hello World');",
+          "msgBox('Hello World');"
+        ],
+        "correct": 2,
+        "explanation": "The alert() function displays an alert dialog box with a specified message and an OK button."
+      }
+    ]
+  },
+  "datastructures": {
+    "title": "Data Structures Quiz",
+    "description": "Test your knowledge of fundamental data structures",
+    "icon": "fas fa-project-diagram",
+    "color": "text-info",
+    "questions": [
+      {
+        "question": "What is the time complexity for accessing an element in an array by index?",
+        "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+        "correct": 2,
+        "explanation": "Arrays provide constant time O(1) access to elements by index because they are stored in contiguous memory locations."
+      },
+      {
+        "question": "Which data structure follows the LIFO (Last In, First Out) principle?",
+        "options": ["Queue", "Stack", "Array", "Linked List"],
+        "correct": 1,
+        "explanation": "A Stack follows the LIFO principle where the last element added is the first one to be removed."
+      },
+      {
+        "question": "What is the time complexity for inserting an element at the beginning of a linked list?",
+        "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+        "correct": 2,
+        "explanation": "Inserting at the beginning of a linked list is O(1) because you only need to update the head pointer."
+      },
+      {
+        "question": "Which data structure is best for implementing undo functionality?",
+        "options": ["Queue", "Stack", "Array", "Hash Table"],
+        "correct": 1,
+        "explanation": "A Stack is perfect for undo functionality because the most recent action (last in) should be undone first (first out)."
+      },
+      {
+        "question": "What is the main advantage of a hash table?",
+        "options": [
+          "Maintains sorted order",
+          "Fast insertion, deletion, and lookup",
+          "Uses less memory",
+          "Thread-safe operations"
+        ],
+        "correct": 1,
+        "explanation": "Hash tables provide average O(1) time complexity for insertion, deletion, and lookup operations."
+      },
+      {
+        "question": "In a binary tree, what is the maximum number of children a node can have?",
+        "options": ["1", "2", "3", "Unlimited"],
+        "correct": 1,
+        "explanation": "In a binary tree, each node can have at most 2 children (left and right child)."
+      },
+      {
+        "question": "Which operation is NOT efficient on an array?",
+        "options": [
+          "Accessing by index",
+          "Inserting at the beginning",
+          "Accessing the last element",
+          "Finding the array length"
+        ],
+        "correct": 1,
+        "explanation": "Inserting at the beginning of an array requires shifting all existing elements, making it O(n) time complexity."
+      },
+      {
+        "question": "What data structure would you use to implement a print queue?",
+        "options": ["Stack", "Queue", "Tree", "Graph"],
+        "correct": 1,
+        "explanation": "A Queue follows FIFO (First In, First Out) principle, making it perfect for print queues where jobs are processed in order."
+      },
+      {
+        "question": "Which of these is a disadvantage of linked lists compared to arrays?",
+        "options": [
+          "Dynamic size",
+          "Easy insertion/deletion",
+          "No random access",
+          "Better memory utilization"
+        ],
+        "correct": 2,
+        "explanation": "Linked lists don't provide random access to elements - you must traverse from the head to reach a specific element."
+      },
+      {
+        "question": "What is the space complexity of a recursive algorithm that makes n recursive calls?",
+        "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+        "correct": 2,
+        "explanation": "Each recursive call uses stack space, so n recursive calls would use O(n) space on the call stack."
+      }
+    ]
+  },
+  "algorithms": {
+    "title": "Algorithms Quiz",
+    "description": "Test your knowledge of sorting and searching algorithms",
+    "icon": "fas fa-cogs", 
+    "color": "text-secondary",
+    "questions": [
+      {
+        "question": "What is the average time complexity of Quick Sort?",
+        "options": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"],
+        "correct": 1,
+        "explanation": "Quick Sort has an average time complexity of O(n log n), though its worst case is O(n²)."
+      },
+      {
+        "question": "Which sorting algorithm is most efficient for small datasets?",
+        "options": ["Merge Sort", "Quick Sort", "Insertion Sort", "Heap Sort"],
+        "correct": 2,
+        "explanation": "Insertion Sort is very efficient for small datasets due to its low overhead and simplicity."
+      },
+      {
+        "question": "What is the time complexity of binary search?",
+        "options": ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+        "correct": 1,
+        "explanation": "Binary search has O(log n) time complexity because it eliminates half the search space in each iteration."
+      },
+      {
+        "question": "Which algorithm is required for binary search to work?",
+        "options": [
+          "The array must be sorted",
+          "The array must have unique elements",
+          "The array must be of even length", 
+          "The array must contain only numbers"
+        ],
+        "correct": 0,
+        "explanation": "Binary search only works on sorted arrays because it relies on the ordering to eliminate half the search space."
+      },
+      {
+        "question": "What is the worst-case time complexity of Bubble Sort?",
+        "options": ["O(n)", "O(n log n)", "O(n²)", "O(2^n)"],
+        "correct": 2,
+        "explanation": "Bubble Sort has a worst-case time complexity of O(n²) when the array is reverse sorted."
+      },
+      {
+        "question": "Which sorting algorithm has the most consistent performance across all cases?",
+        "options": ["Quick Sort", "Bubble Sort", "Merge Sort", "Selection Sort"],
+        "correct": 2,
+        "explanation": "Merge Sort always has O(n log n) time complexity regardless of the input data distribution."
+      },
+      {
+        "question": "What is the space complexity of Merge Sort?",
+        "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+        "correct": 2,
+        "explanation": "Merge Sort requires O(n) additional space to store the temporary arrays used during the merging process."
+      },
+      {
+        "question": "Which search algorithm is better for unsorted data?",
+        "options": ["Binary Search", "Linear Search", "Depth-First Search", "Breadth-First Search"],
+        "correct": 1,
+        "explanation": "Linear Search works on both sorted and unsorted data, while Binary Search requires sorted data."
+      },
+      {
+        "question": "What is the main principle behind Divide and Conquer algorithms?",
+        "options": [
+          "Solve the entire problem at once",
+          "Break problem into smaller subproblems",
+          "Use iteration instead of recursion",
+          "Optimize for space over time"
+        ],
+        "correct": 1,
+        "explanation": "Divide and Conquer breaks a problem into smaller subproblems, solves them independently, and combines results."
+      },
+      {
+        "question": "Which of these is NOT a stable sorting algorithm?",
+        "options": ["Merge Sort", "Insertion Sort", "Quick Sort", "Bubble Sort"],
+        "correct": 2,
+        "explanation": "Quick Sort is not stable because it may change the relative order of equal elements during partitioning."
+      }
+    ]
+  },
+  "database": {
+    "title": "Database Management Quiz",
+    "description": "Test your knowledge of database concepts and SQL",
+    "icon": "fas fa-database",
+    "color": "text-success",
+    "questions": [
+      {
+        "question": "What does SQL stand for?",
+        "options": [
+          "Structured Query Language",
+          "Sequential Query Language", 
+          "Simple Query Language",
+          "Standard Query Language"
+        ],
+        "correct": 0,
+        "explanation": "SQL stands for Structured Query Language, used to manage and query relational databases."
+      },
+      {
+        "question": "Which SQL command is used to retrieve data from a database?",
+        "options": ["GET", "SELECT", "RETRIEVE", "FETCH"],
+        "correct": 1,
+        "explanation": "The SELECT command is used to query and retrieve data from database tables."
+      },
+      {
+        "question": "What is a primary key in a database?",
+        "options": [
+          "A key that can be null",
+          "A key that allows duplicates",
+          "A unique identifier for each record",
+          "A key used for sorting"
+        ],
+        "correct": 2,
+        "explanation": "A primary key uniquely identifies each record in a table and cannot be null or duplicate."
+      },
+      {
+        "question": "Which SQL clause is used to filter records?",
+        "options": ["FILTER", "WHERE", "HAVING", "CONDITION"],
+        "correct": 1,
+        "explanation": "The WHERE clause is used to filter records based on specified conditions."
+      },
+      {
+        "question": "What is normalization in database design?",
+        "options": [
+          "Making all data the same type",
+          "Organizing data to reduce redundancy", 
+          "Sorting data in ascending order",
+          "Creating backup copies"
+        ],
+        "correct": 1,
+        "explanation": "Normalization organizes data to minimize redundancy and dependency, improving data integrity."
+      },
+      {
+        "question": "Which type of JOIN returns all records from both tables?",
+        "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+        "correct": 3,
+        "explanation": "FULL OUTER JOIN returns all records from both tables, with NULL values for missing matches."
+      },
+      {
+        "question": "What is the purpose of an index in a database?",
+        "options": [
+          "To store backup data",
+          "To improve query performance",
+          "To enforce data types",
+          "To create relationships"
+        ],
+        "correct": 1,
+        "explanation": "Indexes improve query performance by creating a faster access path to data, similar to a book's index."
+      },
+      {
+        "question": "Which SQL command is used to modify existing records?",
+        "options": ["MODIFY", "CHANGE", "UPDATE", "ALTER"],
+        "correct": 2,
+        "explanation": "The UPDATE command is used to modify existing records in a table."
+      },
+      {
+        "question": "What is ACID in database transactions?",
+        "options": [
+          "A type of database",
+          "A query language",
+          "Properties ensuring data integrity",
+          "A backup method"
+        ],
+        "correct": 2,
+        "explanation": "ACID (Atomicity, Consistency, Isolation, Durability) represents properties that ensure reliable database transactions."
+      },
+      {
+        "question": "What is the difference between DELETE and DROP in SQL?",
+        "options": [
+          "No difference, they're synonyms",
+          "DELETE removes records, DROP removes table structure",
+          "DELETE is faster than DROP",
+          "DROP removes records, DELETE removes table structure"
+        ],
+        "correct": 1,
+        "explanation": "DELETE removes records from a table while keeping the table structure; DROP removes the entire table including structure."
+      }
+    ]
+  }
+}

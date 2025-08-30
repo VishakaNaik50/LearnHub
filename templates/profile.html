@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- User Info Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body text-center">
+                    <div class="profile-avatar mb-3">
+                        <i class="fas fa-user-circle text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h4 id="profileName">User Name</h4>
+                    <p class="text-muted" id="profileEmail">user@example.com</p>
+                    <p class="text-muted small">Member since <span id="joinDate">January 2025</span></p>
+                    <button class="btn btn-outline-success btn-sm" onclick="editProfile()">Edit Profile</button>
+                </div>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0">Quick Stats</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tutorials Completed:</span>
+                        <strong id="tutorialsCompleted">0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Quizzes Taken:</span>
+                        <strong id="quizzesTaken">0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Average Quiz Score:</span>
+                        <strong id="averageScore">0%</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Problems Attempted:</span>
+                        <strong id="problemsAttempted">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <!-- Progress Overview -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Learning Progress</h5>
+                </div>
+                <div class="card-body">
+                    <div id="progressOverview">
+                        <!-- Progress content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div id="recentActivity">
+                        <p class="text-muted">No recent activity to show.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Scores -->
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Quiz Performance</h5>
+                </div>
+                <div class="card-body">
+                    <div id="quizPerformance">
+                        <p class="text-muted">No quiz scores to display.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="mb-3">
+                        <label for="editName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="editName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editEmail" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="editEmail" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="saveProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Load user profile data when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadUserProfile();
+});
+
+function loadUserProfile() {
+    const currentUser = JSON.parse(localStorage.getItem('learnhub_currentUser') || '{}');
+    
+    if (!currentUser.id) {
+        window.location.href = "{{ url_for('login') }}";
+        return;
+    }
+    
+    // Update profile display
+    document.getElementById('profileName').textContent = currentUser.fullName || 'Unknown User';
+    document.getElementById('profileEmail').textContent = currentUser.email || 'No email';
+    
+    if (currentUser.joinDate) {
+        const joinDate = new Date(currentUser.joinDate);
+        document.getElementById('joinDate').textContent = joinDate.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long' 
+        });
+    }
+    
+    // Update stats
+    const progress = currentUser.progress || {};
+    document.getElementById('tutorialsCompleted').textContent = progress.completedTutorials?.length || 0;
+    document.getElementById('quizzesTaken').textContent = progress.quizScores?.length || 0;
+    document.getElementById('problemsAttempted').textContent = progress.practiceProblems?.length || 0;
+    
+    // Calculate average quiz score
+    if (progress.quizScores && progress.quizScores.length > 0) {
+        const totalScore = progress.quizScores.reduce((sum, quiz) => sum + quiz.score, 0);
+        const averageScore = Math.round(totalScore / progress.quizScores.length);
+        document.getElementById('averageScore').textContent = averageScore + '%';
+    }
+    
+    // Load progress overview
+    loadProgressOverview(progress);
+    
+    // Load recent activity
+    loadRecentActivity(progress);
+    
+    // Load quiz performance
+    loadQuizPerformance(progress);
+}
+
+function loadProgressOverview(progress) {
+    const container = document.getElementById('progressOverview');
+    const topics = ['HTML', 'CSS', 'JavaScript', 'Data Structures', 'Algorithms', 'Database'];
+    
+    let html = '<div class="row">';
+    topics.forEach(topic => {
+        const completed = progress.completedTutorials?.includes(topic.toLowerCase()) || false;
+        const status = completed ? 'Completed' : 'Not Started';
+        const statusClass = completed ? 'text-success' : 'text-muted';
+        const iconClass = completed ? 'fa-check-circle text-success' : 'fa-circle text-muted';
+        
+        html += `
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fas ${iconClass} me-3"></i>
+                    <div>
+                        <div class="fw-bold">${topic}</div>
+                        <small class="${statusClass}">${status}</small>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    container.innerHTML = html;
+}
+
+function loadRecentActivity(progress) {
+    const container = document.getElementById('recentActivity');
+    const activities = [];
+    
+    // Add recent tutorials
+    if (progress.completedTutorials) {
+        progress.completedTutorials.slice(-3).forEach(tutorial => {
+            activities.push({
+                type: 'tutorial',
+                content: `Completed ${tutorial} tutorial`,
+                icon: 'fa-book-open',
+                color: 'text-primary'
+            });
+        });
+    }
+    
+    // Add recent quizzes
+    if (progress.quizScores) {
+        progress.quizScores.slice(-2).forEach(quiz => {
+            activities.push({
+                type: 'quiz',
+                content: `Scored ${quiz.score}% on ${quiz.topic} quiz`,
+                icon: 'fa-quiz',
+                color: quiz.score >= 70 ? 'text-success' : 'text-warning'
+            });
+        });
+    }
+    
+    if (activities.length === 0) {
+        container.innerHTML = '<p class="text-muted">No recent activity to show.</p>';
+        return;
+    }
+    
+    let html = '<div class="list-group list-group-flush">';
+    activities.slice(0, 5).forEach(activity => {
+        html += `
+            <div class="list-group-item border-0">
+                <div class="d-flex align-items-center">
+                    <i class="fas ${activity.icon} ${activity.color} me-3"></i>
+                    <span>${activity.content}</span>
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    container.innerHTML = html;
+}
+
+function loadQuizPerformance(progress) {
+    const container = document.getElementById('quizPerformance');
+    
+    if (!progress.quizScores || progress.quizScores.length === 0) {
+        container.innerHTML = '<p class="text-muted">No quiz scores to display.</p>';
+        return;
+    }
+    
+    let html = '<div class="table-responsive"><table class="table table-sm">';
+    html += '<thead><tr><th>Topic</th><th>Score</th><th>Date</th></tr></thead><tbody>';
+    
+    progress.quizScores.slice(-10).reverse().forEach(quiz => {
+        const scoreClass = quiz.score >= 80 ? 'text-success' : quiz.score >= 60 ? 'text-warning' : 'text-danger';
+        const date = quiz.date ? new Date(quiz.date).toLocaleDateString() : 'Unknown';
+        
+        html += `
+            <tr>
+                <td>${quiz.topic}</td>
+                <td><span class="${scoreClass} fw-bold">${quiz.score}%</span></td>
+                <td class="text-muted">${date}</td>
+            </tr>
+        `;
+    });
+    
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+}
+
+function editProfile() {
+    const currentUser = JSON.parse(localStorage.getItem('learnhub_currentUser') || '{}');
+    
+    document.getElementById('editName').value = currentUser.fullName || '';
+    document.getElementById('editEmail').value = currentUser.email || '';
+    
+    new bootstrap.Modal(document.getElementById('editProfileModal')).show();
+}
+
+function saveProfile() {
+    const name = document.getElementById('editName').value.trim();
+    const email = document.getElementById('editEmail').value.trim();
+    
+    if (!name || !email) {
+        alert('Please fill in all fields.');
+        return;
+    }
+    
+    if (!isValidEmail(email)) {
+        alert('Please enter a valid email address.');
+        return;
+    }
+    
+    // Update current user
+    const currentUser = JSON.parse(localStorage.getItem('learnhub_currentUser') || '{}');
+    currentUser.fullName = name;
+    currentUser.email = email;
+    
+    // Update in users array
+    const users = JSON.parse(localStorage.getItem('learnhub_users') || '[]');
+    const userIndex = users.findIndex(u => u.id === currentUser.id);
+    if (userIndex !== -1) {
+        users[userIndex] = currentUser;
+        localStorage.setItem('learnhub_users', JSON.stringify(users));
+    }
+    
+    localStorage.setItem('learnhub_currentUser', JSON.stringify(currentUser));
+    
+    // Close modal and reload profile
+    bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide();
+    loadUserProfile();
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+</script>
+{% endblock %}

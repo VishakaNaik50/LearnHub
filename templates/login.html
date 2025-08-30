@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Login - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Welcome Back</h2>
+                    <p class="text-center text-muted mb-4">Sign in to continue your learning journey</p>
+                    
+                    <div id="loginAlert" class="alert d-none"></div>
+                    
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100 mb-3">Sign In</button>
+                    </form>
+                    
+                    <div class="text-center">
+                        <p>Don't have an account? <a href="{{ url_for('signup') }}" class="text-success">Create one here</a></p>
+                        <a href="#" class="text-muted small">Forgot your password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const rememberMe = document.getElementById('rememberMe').checked;
+    
+    const alertDiv = document.getElementById('loginAlert');
+    
+    // Validation
+    if (!email || !password) {
+        showAlert('Please enter both email and password.', 'danger');
+        return;
+    }
+    
+    if (!isValidEmail(email)) {
+        showAlert('Please enter a valid email address.', 'danger');
+        return;
+    }
+    
+    // Check credentials
+    const existingUsers = JSON.parse(localStorage.getItem('learnhub_users') || '[]');
+    const user = existingUsers.find(u => u.email === email && u.password === password);
+    
+    if (!user) {
+        showAlert('Invalid email or password.', 'danger');
+        return;
+    }
+    
+    // Set logged in user
+    localStorage.setItem('learnhub_currentUser', JSON.stringify(user));
+    localStorage.setItem('learnhub_isLoggedIn', 'true');
+    
+    if (rememberMe) {
+        localStorage.setItem('learnhub_rememberMe', 'true');
+    }
+    
+    showAlert('Login successful! Redirecting...', 'success');
+    
+    setTimeout(() => {
+        window.location.href = "{{ url_for('tutorials') }}";
+    }, 1500);
+});
+
+function showAlert(message, type) {
+    const alertDiv = document.getElementById('loginAlert');
+    alertDiv.className = `alert alert-${type}`;
+    alertDiv.textContent = message;
+    alertDiv.classList.remove('d-none');
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+</script>
+{% endblock %}
